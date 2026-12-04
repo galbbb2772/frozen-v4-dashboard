@@ -1,12 +1,12 @@
 {
   "schema": "UNIFIED-FORWARD-OOS-CENTER-V1",
-  "generated_at_utc": "2026-12-03T08:25:09.656569Z",
-  "latest_private_market_date": "2026-12-02",
+  "generated_at_utc": "2026-12-04T15:26:25.255846Z",
+  "latest_private_market_date": "2026-12-03",
   "freshness": {
     "status": "FRESH",
     "monitor_status": "OK",
-    "latest_official_eod_date": "2026-12-02",
-    "latest_expected_provider_safe_date": "2026-12-02",
+    "latest_official_eod_date": "2026-12-03",
+    "latest_expected_provider_safe_date": "2026-12-03",
     "stale_nyse_sessions": 0,
     "alerts": []
   },
@@ -15,11 +15,11 @@
       "id": "MAIN-B",
       "type": "ACCOUNT_LANE",
       "status": "LIVE_FORWARD_LEDGER",
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "closed": 25,
       "open": 2,
-      "equity": 1.285724031818496,
-      "return_pct": 28.572403181849594,
+      "equity": 1.3055844293456422,
+      "return_pct": 30.558442934564223,
       "latest_drawdown_pct": 0.0,
       "max_drawdown_pct": -13.824552063791383,
       "win_rate_pct": 8.0,
@@ -79,7 +79,8 @@
           "2026-11-27",
           "2026-11-30",
           "2026-12-01",
-          "2026-12-02"
+          "2026-12-02",
+          "2026-12-03"
         ],
         "equity": [
           1.0,
@@ -134,7 +135,8 @@
           1.0273128003766214,
           1.0387915005238701,
           1.2254557198379126,
-          1.285724031818496
+          1.285724031818496,
+          1.3055844293456422
         ],
         "drawdown": [
           0.0,
@@ -189,6 +191,7 @@
           -0.033892653806642525,
           -0.023097834027367647,
           0.0,
+          0.0,
           0.0
         ]
       }
@@ -197,11 +200,11 @@
       "id": "BENCH-A",
       "type": "ACCOUNT_LANE",
       "status": "LIVE_FORWARD_LEDGER",
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "closed": 23,
       "open": 2,
-      "equity": 1.310313145418779,
-      "return_pct": 31.031314541877908,
+      "equity": 1.3305533675108059,
+      "return_pct": 33.05533675108059,
       "latest_drawdown_pct": 0.0,
       "max_drawdown_pct": -13.352240080024592,
       "win_rate_pct": 8.695652173913043,
@@ -261,7 +264,8 @@
           "2026-11-27",
           "2026-11-30",
           "2026-12-01",
-          "2026-12-02"
+          "2026-12-02",
+          "2026-12-03"
         ],
         "equity": [
           1.0,
@@ -316,7 +320,8 @@
           1.046959871230355,
           1.058658098317226,
           1.2488922187766405,
-          1.310313145418779
+          1.310313145418779,
+          1.3305533675108059
         ],
         "drawdown": [
           0.0,
@@ -371,6 +376,7 @@
           -0.028597594852611707,
           -0.017743610626079098,
           0.0,
+          0.0,
           0.0
         ]
       }
@@ -379,11 +385,11 @@
       "id": "SHADOW-3S",
       "type": "ACCOUNT_LANE",
       "status": "LIVE_FORWARD_LEDGER",
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "closed": 37,
-      "open": 2,
-      "equity": 1.1128624875043869,
-      "return_pct": 11.286248750438688,
+      "open": 3,
+      "equity": 1.1289169656949805,
+      "return_pct": 12.891696569498045,
       "latest_drawdown_pct": 0.0,
       "max_drawdown_pct": -19.43271034915628,
       "win_rate_pct": 8.108108108108109,
@@ -443,7 +449,8 @@
           "2026-11-27",
           "2026-11-30",
           "2026-12-01",
-          "2026-12-02"
+          "2026-12-02",
+          "2026-12-03"
         ],
         "equity": [
           1.0,
@@ -498,7 +505,8 @@
           0.9447274960828944,
           0.945376435623664,
           1.0782358752619574,
-          1.1128624875043869
+          1.1128624875043869,
+          1.1289169656949805
         ],
         "drawdown": [
           0.0,
@@ -553,6 +561,7 @@
           -0.11155767378549719,
           -0.1109473968987077,
           0.0,
+          0.0,
           0.0
         ]
       }
@@ -561,11 +570,11 @@
       "id": "SHADOW-SAT20",
       "type": "ACCOUNT_LANE",
       "status": "LIVE_FORWARD_LEDGER",
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "closed": 26,
       "open": 2,
-      "equity": 1.2616432362950611,
-      "return_pct": 26.164323629506114,
+      "equity": 1.2853562539340682,
+      "return_pct": 28.535625393406818,
       "latest_drawdown_pct": 0.0,
       "max_drawdown_pct": -13.824552063791383,
       "win_rate_pct": 7.6923076923076925,
@@ -625,7 +634,8 @@
           "2026-11-27",
           "2026-11-30",
           "2026-12-01",
-          "2026-12-02"
+          "2026-12-02",
+          "2026-12-03"
         ],
         "equity": [
           1.0,
@@ -680,7 +690,8 @@
           1.0273128003766214,
           1.0387915005238701,
           1.2032724068504659,
-          1.2616432362950611
+          1.2616432362950611,
+          1.2853562539340682
         ],
         "drawdown": [
           0.0,
@@ -735,6 +746,7 @@
           -0.033892653806642525,
           -0.023097834027367647,
           0.0,
+          0.0,
           0.0
         ]
       }
@@ -743,11 +755,11 @@
       "id": "REGIME-COMBO50",
       "type": "ACCOUNT_LANE",
       "status": "LIVE_FORWARD_LEDGER",
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "closed": 25,
       "open": 2,
-      "equity": 1.3226631937346922,
-      "return_pct": 32.26631937346922,
+      "equity": 1.343094185278766,
+      "return_pct": 34.30941852787659,
       "latest_drawdown_pct": 0.0,
       "max_drawdown_pct": -12.296602492220476,
       "win_rate_pct": 8.0,
@@ -807,7 +819,8 @@
           "2026-11-27",
           "2026-11-30",
           "2026-12-01",
-          "2026-12-02"
+          "2026-12-02",
+          "2026-12-03"
         ],
         "equity": [
           1.0,
@@ -862,7 +875,8 @@
           1.056827745211261,
           1.068636231185665,
           1.2606633585970612,
-          1.3226631937346922
+          1.3226631937346922,
+          1.343094185278766
         ],
         "drawdown": [
           0.0,
@@ -917,6 +931,7 @@
           -0.016762910462570946,
           -0.005776691153013158,
           0.0,
+          0.0,
           0.0
         ]
       }
@@ -925,11 +940,11 @@
       "id": "UPPER-BOX50",
       "type": "ACCOUNT_LANE",
       "status": "LIVE_FORWARD_LEDGER",
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "closed": 25,
       "open": 2,
-      "equity": 1.3518845730507523,
-      "return_pct": 35.188457305075225,
+      "equity": 1.3727669431139686,
+      "return_pct": 37.27669431139687,
       "latest_drawdown_pct": 0.0,
       "max_drawdown_pct": -12.848189134716659,
       "win_rate_pct": 8.0,
@@ -988,7 +1003,8 @@
           "2026-11-27",
           "2026-11-30",
           "2026-12-01",
-          "2026-12-02"
+          "2026-12-02",
+          "2026-12-03"
         ],
         "equity": [
           1.012281995474031,
@@ -1042,7 +1058,8 @@
           1.0801760659030584,
           1.0922454348062693,
           1.288514985803384,
-          1.3518845730507523
+          1.3518845730507523,
+          1.3727669431139686
         ],
         "drawdown": [
           0.0,
@@ -1095,6 +1112,7 @@
           -0.05244456898360861,
           -0.022946712463486563,
           -0.012029587989418111,
+          0.0,
           0.0,
           0.0
         ]
@@ -1182,8 +1200,8 @@
       "type": "SIZING_SHADOW",
       "status": "REGIME_SHADOW_OK",
       "freeze_date": "2026-09-21",
-      "latest_date": "2026-12-02",
-      "observations": 49,
+      "latest_date": "2026-12-03",
+      "observations": 50,
       "matured": null,
       "closed": 24,
       "triggered": 7,
@@ -1202,16 +1220,16 @@
       "type": "SIZING_SHADOW",
       "status": "UPPER_BOX_OK",
       "freeze_date": "2026-09-22",
-      "latest_date": "2026-12-02",
-      "observations": 49,
+      "latest_date": "2026-12-03",
+      "observations": 50,
       "matured": null,
       "closed": 24,
-      "triggered": 11,
+      "triggered": 12,
       "ready": false,
       "promotion_eligible": true,
       "priority": "FROZEN_SHADOW",
       "metrics": {
-        "shadow_return_pct": 27.1342,
+        "shadow_return_pct": 29.098,
         "relative_advantage_pct": 5.1458,
         "shadow_mdd_pct": -12.8482,
         "closed_triggered_mean_pct": -2.098
@@ -1225,16 +1243,16 @@
       "type": "HEDGE_CONTROL",
       "status": "BETA_HEDGE_SHADOW_OK",
       "freeze_date": "2026-09-24",
-      "latest_date": "2026-12-02",
-      "observations": 19,
+      "latest_date": "2026-12-03",
+      "observations": 20,
       "matured": null,
       "closed": null,
-      "triggered": 2,
+      "triggered": 3,
       "ready": false,
       "promotion_eligible": false,
       "priority": "FIXED_FORWARD_CONTROL",
       "metrics": {
-        "portfolio_beta120": 0.8339991528802742,
+        "portfolio_beta120": 0.8405317815356981,
         "beta_coverage": 1.0,
         "target_short_spy_nav": 0.0,
         "regime_multiplier": 0.0
@@ -1248,18 +1266,18 @@
       "type": "HEDGE_SHADOW",
       "status": "BETA_HEDGE_SHADOW_OK",
       "freeze_date": "2026-09-24",
-      "latest_date": "2026-12-02",
-      "observations": 19,
+      "latest_date": "2026-12-03",
+      "observations": 20,
       "matured": null,
       "closed": null,
-      "triggered": 2,
+      "triggered": 3,
       "ready": false,
       "promotion_eligible": true,
       "priority": "FROZEN_SHADOW",
       "metrics": {
-        "portfolio_beta120": 0.8339991528802742,
+        "portfolio_beta120": 0.8405317815356981,
         "beta_coverage": 1.0,
-        "target_short_spy_nav": 0.8339991528802742,
+        "target_short_spy_nav": 0.8405317815356981,
         "regime_multiplier": 1.0
       },
       "note": "Primary beta-hedge forward shadow.",
@@ -1271,16 +1289,16 @@
       "type": "HEDGE_CONTROL",
       "status": "BETA_HEDGE_SHADOW_OK",
       "freeze_date": "2026-09-24",
-      "latest_date": "2026-12-02",
-      "observations": 19,
+      "latest_date": "2026-12-03",
+      "observations": 20,
       "matured": null,
       "closed": null,
-      "triggered": 2,
+      "triggered": 3,
       "ready": false,
       "promotion_eligible": false,
       "priority": "FIXED_FORWARD_CONTROL",
       "metrics": {
-        "portfolio_beta120": 0.8339991528802742,
+        "portfolio_beta120": 0.8405317815356981,
         "beta_coverage": 1.0,
         "target_short_spy_nav": 0.0,
         "regime_multiplier": 0.0
@@ -1430,7 +1448,7 @@
       "type": "FORWARD_OBSERVER",
       "status": "ENTRY_GREEN_DAY1_PASS_FORWARD_V1_OK",
       "freeze_date": "2026-10-07",
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "observations": 20,
       "matured": 2,
       "closed": 18,
@@ -1568,7 +1586,7 @@
       "type": "FORWARD_OBSERVER",
       "status": "FORWARD_OOS_PENDING",
       "freeze_date": "2026-10-07",
-      "latest_date": "2026-12-02",
+      "latest_date": "2026-12-03",
       "observations": 0,
       "matured": 0,
       "closed": 0,
