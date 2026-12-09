@@ -93,14 +93,30 @@ async function fetchJson(url){
   return r.json();
 }
 function allAccountLanes(){return [...(CENTER.account_lanes||[]),...(CENTER.extra_account_lanes||[])].filter(x=>x.curve?.date?.length);}
+function currentEodFreshness(calendar, ledgerDate) {
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const part = k => parts.find(p=>p.type===k)?.value;
+  const today = part('year')+'-'+part('month')+'-'+part('day');
+  if (!calendar || !Array.isArray(calendar.sessions) || !ledgerDate ||
+      today <= calendar.start || today > calendar.end ||
+      ledgerDate < calendar.start || ledgerDate >= today ||
+      !calendar.sessions.includes(ledgerDate)) {
+    return {freshness:'UNKNOWN',stale_nyse_sessions:null,latest_expected_provider_safe_date:null};
+  }
+  const expected = calendar.sessions.filter(d=>d<today).at(-1);
+  if (!expected) return {freshness:'UNKNOWN',stale_nyse_sessions:null,latest_expected_provider_safe_date:null};
+  const stale = calendar.sessions.filter(d=>d>ledgerDate && d<=expected).length;
+  return {freshness:stale?'STALE':'FRESH',stale_nyse_sessions:stale,latest_expected_provider_safe_date:expected};
+}
+
 function renderSummary(){
-  const a=allAccountLanes(), v=CENTER.validators||[], fr=CENTER.freshness||{};
+  const a=allAccountLanes(), v=CENTER.validators||[], fr=currentEodFreshness(CENTER.nyse_calendar,CENTER.latest_private_market_date);
   const pending=v.filter(x=>String(x.status||'').match(/PENDING|AWAIT|OBSERVE/i)).length;
   const ready=v.filter(x=>x.ready===true).length;
   const obs=v.reduce((s,x)=>s+(Number(x.observations)||0),0);
   document.getElementById('summaryCards').innerHTML=[
     ['Private market as-of',CENTER.latest_private_market_date||'—','Frozen V4 EOD'],
-    ['Official freshness',fr.status||'UNKNOWN',(fr.stale_nyse_sessions??'—')+' NYSE session(s) stale'],
+    ['Official freshness',fr.freshness,(fr.stale_nyse_sessions??'—')+' NYSE session(s) stale · expected '+(fr.latest_expected_provider_safe_date||'—')],
     ['Account lanes',a.length,'真实 Forward 曲线'],
     ['Private validators',v.length,'Shadow / Observer'],
     ['Observed samples',obs,'私有验证累计'],
