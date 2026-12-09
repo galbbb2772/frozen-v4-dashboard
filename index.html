@@ -256,12 +256,30 @@ function statusClass(s){
 }
 function kv(k,v,cls=""){return '<div class="kv"><span class="small">'+esc(k)+'</span><b class="'+cls+'">'+esc(v)+'</b></div>'}
 
+function currentEodFreshness(calendar, ledgerDate) {
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const part = k => parts.find(p=>p.type===k)?.value;
+  const today = part('year')+'-'+part('month')+'-'+part('day');
+  if (!calendar || !Array.isArray(calendar.sessions) || !ledgerDate ||
+      today <= calendar.start || today > calendar.end ||
+      ledgerDate < calendar.start || ledgerDate >= today ||
+      !calendar.sessions.includes(ledgerDate)) {
+    return {freshness:'UNKNOWN',stale_nyse_sessions:null,latest_expected_provider_safe_date:null};
+  }
+  const expected = calendar.sessions.filter(d=>d<today).at(-1);
+  if (!expected) return {freshness:'UNKNOWN',stale_nyse_sessions:null,latest_expected_provider_safe_date:null};
+  const stale = calendar.sessions.filter(d=>d>ledgerDate && d<=expected).length;
+  return {freshness:stale?'STALE':'FRESH',stale_nyse_sessions:stale,latest_expected_provider_safe_date:expected};
+}
+
 (async()=>{
  const [hist,live]=await Promise.all([
    fetch("data/historical.json").then(r=>r.json()),
    fetch("data/live.json?x="+Date.now()).then(r=>r.json())
  ]);
  const st=live.statuses||{}, main=live.lanes?.["MAIN-B"]||{}, reg=st.regime_shadow||{}, upper=st.upper_box_shadow||{}, prev=st.market_preview||{}, eod=st.eod_replay||{}, drift=st.drift||{};
+ Object.assign(drift,currentEodFreshness(live.nyse_calendar,eod.market_date));
+ st.drift=drift;
  const current=live.current_candidates||[];
  const eligible=current.filter(x=>Number(x.eligible)===1).length;
 
@@ -270,6 +288,9 @@ function kv(k,v,cls=""){return '<div class="kv"><span class="small">'+esc(k)+'</
  if(forwardStale){
    hero.textContent="FORWARD STALE · "+(drift.stale_nyse_sessions??"—")+" sessions · EOD "+(drift.latest_official_eod_date||eod.market_date||"—");
    hero.className="badge bad";
+ }else if(drift.freshness==="UNKNOWN"){
+   hero.textContent="FRESHNESS UNKNOWN · EOD "+(eod.market_date||"—");
+   hero.className="badge warn";
  }else{
    hero.textContent=(eod.status||"NOT RUN")+" · "+(eod.market_date||"—");
    hero.className="badge "+(statusClass(eod.status)==="good"?"":statusClass(eod.status));
@@ -277,7 +298,7 @@ function kv(k,v,cls=""){return '<div class="kv"><span class="small">'+esc(k)+'</
 
  const regimeText=reg.combo50_flag?"50% CAP":"FULL SIZE";
  document.getElementById("topCards").innerHTML=[
-   ["Latest EOD",eod.market_date||"—",(eod.status||"NOT RUN")+(forwardStale?" · STALE "+(drift.stale_nyse_sessions??"—")+" sessions":"")],
+   ["Latest EOD",eod.market_date||"—",(eod.status||"NOT RUN")+(forwardStale?" · STALE "+(drift.stale_nyse_sessions??"—")+" sessions":drift.freshness==="UNKNOWN"?" · FRESHNESS UNKNOWN":"")],
    ["MAIN-B OOS",main.latest_equity==null?"—":main.latest_equity.toFixed(4)+"x","累计 "+pct(main.cumulative_return)],
    ["Latest Daily",pct(main.latest_daily_return),"MAIN-B"],
    ["Open Positions",main.open_positions||0,"Target exposure "+pct(main.active_target_exposure)],
