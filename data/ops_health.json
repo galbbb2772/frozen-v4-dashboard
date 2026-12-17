@@ -1,0 +1,19 @@
+{
+  "schema": "FROZEN_V4_OPS_HEALTH_V1",
+  "market_date": "2026-12-16",
+  "generated_at_utc": "2026-12-17T12:26:37.167311+00:00",
+  "run_id": "50048955908",
+  "core_persistence": "success",
+  "dashboard_publish": "success",
+  "dashboard_date_verification": "success",
+  "research_modules": {
+    "pure_box_simple_core_recovery": "success",
+    "pure_box_capital_core_recovery": "success",
+    "gap_retest": "success",
+    "beta_hedge": "success",
+    "entry_green": "success",
+    "pure_box_candidate_v1": "ARCHIVED_DUPLICATE_NOT_ACTIVE",
+    "pure_box_forward_shadow": "ARCHIVED_DUPLICATE_NOT_ACTIVE"
+  },
+  "overall": "OK"
+}
