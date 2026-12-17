@@ -466,5 +466,8 @@ function currentEodFreshness(calendar, ledgerDate) {
 });
 </script>
 <script src="bo50-exact-overlay.js"></script>
+<script>
+(async()=>{const panel=document.createElement("section");panel.style.cssText="margin:14px;padding:14px;border:1px solid #777;border-radius:8px;white-space:pre-wrap";panel.textContent="Operational health: not verified";document.body.prepend(panel);try{const r=await fetch("data/ops_health.json",{cache:"no-store"});if(!r.ok)throw Error("unavailable");const h=await r.json();panel.textContent="Operational health: "+h.overall+" | market date "+h.market_date+" | core "+h.core_persistence+" | publish "+h.dashboard_publish+" | verified "+h.dashboard_date_verification+"\n"+Object.entries(h.research_modules).map(([k,v])=>k+": "+v).join(" · ");}catch(e){panel.textContent="Operational health: unavailable; do not infer success from EOD snapshot.";}})();
+</script>
 </body>
 </html>
