@@ -1,8 +1,8 @@
 {
   "schema": "FROZEN_V4_OPS_HEALTH_V1",
-  "market_date": "2026-12-17",
-  "generated_at_utc": "2026-12-18T13:28:40.333112+00:00",
-  "run_id": "50301863451",
+  "market_date": "2026-12-18",
+  "generated_at_utc": "2026-12-19T12:56:36.395075+00:00",
+  "run_id": "50488248074",
   "core_persistence": "success",
   "dashboard_publish": "success",
   "dashboard_date_verification": "success",
