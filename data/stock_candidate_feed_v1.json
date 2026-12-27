@@ -1,6 +1,6 @@
 {
   "schema": "STOCK-CANDIDATE-FEED-V1",
-  "generated_at": "2026-12-25T14:25:37.192950+00:00",
+  "generated_at": "2026-12-27T09:38:52.230795+00:00",
   "source_name": "frozen-v4",
   "source_version": "FROZEN-V4-STRICT-V3-MASSIVE-EOD-V1",
   "source_contract": "BASE_GENERATOR_CONTRACT.md",
